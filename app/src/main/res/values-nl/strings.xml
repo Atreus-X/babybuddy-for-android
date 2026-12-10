@@ -207,4 +207,5 @@
     <string name="diaper_color_label">Kleur</string>
     <string name="timeline_title_line_title">Timeline</string>
     <string name="other_active_timers_title">Andere actieve timers</string>
+    <string name="timer_started_at">sinds %1$s</string>
 </resources>

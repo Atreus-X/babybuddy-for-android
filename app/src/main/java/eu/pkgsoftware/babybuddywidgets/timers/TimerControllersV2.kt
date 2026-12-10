@@ -175,17 +175,23 @@ abstract class GenericLoggingController(
 
     override fun updateVisuals() {
         val now = Date()
-        (timer?.start ?: now).let {
+        val start = timer?.start
+        (start ?: now).let {
             val diff = now.time - it.time
 
             val seconds = diff.toInt() / 1000
             val minutes = seconds / 60
             val hours = minutes / 60
 
-            uiCurrentTimerTime.text = "HH:MM:ss"
+            val elapsed = "HH:MM:ss"
                 .replace("HH".toRegex(), "" + hours)
                 .replace("MM".toRegex(), Utils.padToLen("" + minutes % 60, '0', 2))
                 .replace("ss".toRegex(), Utils.padToLen("" + seconds % 60, '0', 2))
+            uiCurrentTimerTime.text = if (start == null) {
+                elapsed
+            } else {
+                "$elapsed · ${timerStartedText(uiCurrentTimerTime.context, start, now)}"
+            }
         }
     }
 
