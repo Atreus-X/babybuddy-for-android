@@ -11,6 +11,7 @@ import eu.pkgsoftware.babybuddywidgets.compat.IMPLEMENTED_ACTIVITIES
 import eu.pkgsoftware.babybuddywidgets.databinding.BabyManagerBinding
 import eu.pkgsoftware.babybuddywidgets.debugging.GlobalDebugObject
 import eu.pkgsoftware.babybuddywidgets.history.ChildEventHistoryLoader
+import eu.pkgsoftware.babybuddywidgets.timers.timerStartedText
 import eu.pkgsoftware.babybuddywidgets.history.ShowErrorPill
 import eu.pkgsoftware.babybuddywidgets.networking.BabyBuddyClient
 import eu.pkgsoftware.babybuddywidgets.networking.RequestCodeFailure
@@ -239,8 +240,9 @@ class BabyLayoutHolder(
             val start = timer.start ?: return@forEachIndexed
             val elapsed = maxOf(0L, (timer.computeCurrentServerEndTime(client).time - start.time) / 1000)
             (list.getChildAt(i) as TextView).text = String.format(
-                Locale.US, "%s  %d:%02d:%02d",
-                timer.readableName(), elapsed / 3600, elapsed % 3600 / 60, elapsed % 60
+                Locale.US, "%s  %d:%02d:%02d · %s",
+                timer.readableName(), elapsed / 3600, elapsed % 3600 / 60, elapsed % 60,
+                timerStartedText(list.context, start)
             )
         }
     }
